@@ -1,0 +1,25 @@
+class Solution {
+    public int[] twoSum(int[] nums, int target) {
+        int num[][] = new int[nums.length][2];
+        for(int i = 0; i < nums.length; i++){
+            num[i][0] = nums[i];
+            num[i][1] = i;
+        }
+        Arrays.sort(num,Comparator.comparingDouble(o->o[0]));
+        int i = 0;
+        int j = nums.length-1;
+        int arr[] = new int[2];
+        while(i < j){
+            if(num[i][0]+num[j][0] == target){
+                arr[0] = num[i][1];
+                arr[1] = num[j][1];
+                break;
+            }else if(num[i][0]+num[j][0] > target){
+                j--;
+            }else{
+                i++;
+            }
+        }
+        return arr;
+    }
+}
